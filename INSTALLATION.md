@@ -18,7 +18,7 @@ This guide explains how to download and install **YouTube No Shorts** from GitHu
 If you have Git installed, you can clone the repository:
 
 bash
-git clone https://github.com/USERNAME/REPOSITORY.git
+git clone https://github.com/abhishek638983k-oss/Youtube-no-Shorts.git
 
 Then open the downloaded project folder.
 
