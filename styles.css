@@ -1,0 +1,107 @@
+/**
+ * YouTube No Shorts - Stylesheet
+ * 
+ * CSS-based hiding for reliably identifiable Shorts elements.
+ * Combined with JavaScript for dynamic/ambiguous cases.
+ * 
+ * IMPORTANT: These selectors are based on YouTube's current DOM structure.
+ * They may need updates if YouTube changes its layout significantly.
+ */
+
+/* ============================================================================
+   HIDE SHORTS SHELVES (Primary)
+   ========================================================================== */
+
+/* Hide Shorts shelf with aria-label or title containing "Shorts" */
+ytd-rich-shelf-renderer[aria-label*="Shorts"],
+ytd-rich-shelf-renderer[title*="Shorts"],
+ytd-section-list-renderer[aria-label*="Shorts"],
+ytd-reel-shelf-renderer {
+    display: none !important;
+}
+
+/* ============================================================================
+   HIDE INDIVIDUAL SHORTS VIDEOS (by aspect ratio)
+   ========================================================================== */
+
+/* Video renderers with 9:16 (vertical) aspect ratio - common for Shorts */
+ytd-video-renderer[style*="aspect-ratio: 9/16"],
+ytd-video-renderer[style*="aspect-ratio: 405/720"],
+ytd-video-renderer[style*="aspect-ratio: 0.562"] {
+    display: none !important;
+}
+
+/* ============================================================================
+   HIDE SHORTS IN RICH ITEMS
+   ========================================================================== */
+
+/* Rich item renderer containing Shorts links */
+ytd-rich-item-renderer:has(a[href^="/shorts/"]) {
+    display: none !important;
+}
+
+/* Compact video renderer in Shorts context */
+ytd-compact-video-renderer:has(a[href^="/shorts/"]) {
+    display: none !important;
+}
+
+/* ============================================================================
+   HIDE SHORTS NAVIGATION/SIDEBAR ITEMS
+   ========================================================================== */
+
+/* Sidebar or menu item for "Shorts" navigation */
+a[href^="/shorts"],
+a[href="/shorts"],
+a[title="Shorts"],
+[aria-label="Shorts"] {
+    display: none !important;
+}
+
+/* ============================================================================
+   ADDITIONAL DEFENSIVE SELECTORS
+   ========================================================================== */
+
+/* Hide any element with specific YouTube Shorts markers in URL */
+[href*="/shorts/"] {
+    /* Don't hide globally - only hide specific containers with :has() */
+}
+
+/* Hide video grid items that contain Shorts links */
+ytd-grid-video-renderer:has(a[href^="/shorts/"]) {
+    display: none !important;
+}
+
+/* ============================================================================
+   SAFEGUARDS
+   ========================================================================== */
+
+/* DO NOT hide normal watch videos */
+a[href*="/watch?v="] {
+    display: inherit !important;
+}
+
+/* DO NOT hide normal video content */
+ytd-video-renderer:not([style*="aspect-ratio"]) {
+    display: inherit !important;
+}
+
+/* DO NOT hide normal navigation */
+a[href="/"] {
+    display: inherit !important;
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+
+/* Use this class to mark elements for JavaScript processing */
+.yt-no-shorts-hidden {
+    display: none !important;
+}
+
+.yt-no-shorts-removed {
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
